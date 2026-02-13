@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="format-detection" content="telephone=no, email=no">
+    <title>联系我们</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            background: #1AAD19;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 25px 20px;
+        }
+        
+        .contact-card {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #1AAD19;
+            margin-bottom: 12px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .contact-card h2 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        .wechat-id {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            font-family: monospace;
+            font-size: 14px;
+            margin: 10px 0;
+            word-break: break-all;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .wechat-id:hover {
+            background: #f0f0f0;
+        }
+        
+        .qr-section {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+        
+        .qr-code {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 15px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .qr-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        
+        .qr-instruction {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .save-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .save-btn:active {
+            background: #ff5252;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: #1AAD19;
+            color: white;
+        }
+        
+        .btn-primary:active {
+            background: #179a16;
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+        
+        .btn-secondary:active {
+            background: #e0e0e0;
+        }
+        
+        .btn-qr {
+            background: #00aaff;
+            color: white;
+        }
+        
+        .btn-qr:active {
+            background: #0099ff;
+        }
+        
+        .btn-save {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .btn-save:active {
+            background: #ff5252;
+        }
+        
+        .steps {
+            background: #f8f9fa;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .steps h3 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .steps ol {
+            padding-left: 20px;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .steps li {
+            margin-bottom: 10px;
+        }
+        
+        .tip {
+            background: #fffbe6;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #faad14;
+            font-size: 13px;
+            color: #666;
+            margin: 15px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 12px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 24px;
+            z-index: 1000;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .notification.show {
+            opacity: 1;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 300px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .modal h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .modal p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .close-modal {
+            background: #f0f0f0;
+            color: #666;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                margin: 10px;
+                border-radius: 12px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .content {
+                padding: 20px 15px;
+            }
+            
+            .btn {
+                padding: 12px;
+                font-size: 14px;
+            }
+            
+            .qr-code {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Harvey Zhong</h1>
+            <p>本人微信</p>
+        </div>
+        
+        <div class="content">
+            <div class="contact-card">
+                <div class="avatar">宇</div>
+                <h2>微信号</h2>
+                <div class="wechat-id" id="wechatIdDisplay">zhysyh88888888888888</div>
+                <p style="font-size: 13px; c olor: #666;">点击上方ID可复制</p>
+            </div>
+            
+            <!-- 二维码区域 -->
+            <div class="qr-section">
+                <h3 style="color: #333; margin-bottom: 15px; font-size: 16px;">扫码添加微信</h3>
+                <div class="qr-code" id="qrCodeContainer">
+                    <!-- 这里放置二维码图片 -->
+                    <img id="realQrCode" src="qrcode-image.jpg" alt="微信二维码" style="width: 100%; height: 100%; display: block;">
+                        <span>二维码图片</span>
+                    </div>
+                    <button class="save-btn" onclick="saveQrImage()">
+                        💾 保存
+                    </button>
+                </div>
+                <p class="qr-instruction">使用微信"扫一扫"功能扫描上方二维码</p>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="copyWechatId()">
+                    📋 复制微信号
+                </button>
+                <button class="btn btn-qr" onclick="showQrInstruction()">
+                    📱 如何扫描二维码
+                </button>
+                <button class="btn btn-save" onclick="showSaveInstructions()">
+                    💾 如何保存二维码
+                </button>
+                <button class="btn btn-secondary" onclick="showGuide()">
+                    ❓ 如何添加好友
+                </button>
+            </div>
+            
+            <div class="steps">
+                <h3>📋 添加步骤</h3>
+                <ol>
+                    <li><strong>保存二维码</strong>：点击二维码右下角"保存"按钮</li>
+                    <li><strong>打开微信</strong>：在微信中切换到"发现" → "扫一扫"</li>
+                    <li><strong>选择相册</strong>：点击右上角相册图标，选择刚保存的图片</li>
+                    <li><strong>识别二维码</strong>：微信会自动识别并跳转到联系人页面</li>
+                    <li><strong>发送验证</strong>：点击"添加到通讯录"并发送验证消息</li>
+                </ol>
+            </div>
+            
+            <div class="tip">
+                <strong>安全提醒：</strong>请确认对方身份后再进行交流，谨防诈骗。
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>此页面仅用于展示联系方式</p>
+            <p>请通过微信官方渠道添加好友</p>
+        </div>
+    </div>
+
+    <!-- 保存指引模态框 -->
+    <div class="modal" id="saveModal">
+        <div class="modal-content">
+            <h3>💾 保存二维码</h3>
+            <p>1. 点击二维码右下角"保存"按钮<br>
+               2. 系统会提示保存到相册<br>
+               3. 打开微信"扫一扫"功能<br>
+               4. 点击右上角相册图标<br>
+               5. 选择刚保存的二维码图片<br>
+               6. 微信会自动识别并跳转</p>
+            <button class="close-modal" onclick="closeModal()">确定</button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">通知消息</div>
+
+    <script>
+        // 检测是否在微信中打开
+        function isWechatBrowser() {
+            return /micromessenger/i.test(navigator.userAgent);
+        }
+        
+        // 复制微信号
+        function copyWechatId() {
+            const wechatId = "zhysyh88888888888888";
+            const textarea = document.createElement('textarea');
+            textarea.value = wechatId;
+            document.body.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, 99999); // 移动端兼容
+            
+            try {
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                if (successful) {
+                    showNotification('微信号已复制到剪贴板 ✓');
+                } else {
+                    showNotification('复制失败，请手动复制');
+                }
+            } catch (err) {
+                document.body.removeChild(textarea);
+                showNotification('复制失败，请手动复制');
+            }
+        }
+        
+        // 显示操作指引
+        function showGuide() {
+            const guide = `
+添加好友步骤：
+
+1. 复制上方微信号
+2. 打开微信，点击右上角"+"号
+3. 选择"添加朋友"
+4. 点击"微信号/QQ号"
+5. 粘贴微信号并搜索
+6. 点击"添加到通讯录"
+7. 发送验证消息
+
+安全提醒：请确认对方身份后再进行交流
+            `.trim();
+            
+            alert(guide);
+        }
+        
+        // 显示二维码扫描指引
+        function showQrInstruction() {
+            const qrGuide = `
+扫描二维码步骤：
+
+1. 打开微信应用
+2. 点击右上角"+"号图标
+3. 选择"扫一扫"功能
+4. 将摄像头对准屏幕上的二维码
+5. 扫描成功后会跳转到联系人页面
+6. 点击"添加到通讯录"并发送验证消息
+
+提示：确保二维码完整显示在扫描框内
+            `.trim();
+            
+            alert(qrGuide);
+        }
+        
+        // 显示保存指引
+        function showSaveInstructions() {
+            document.getElementById('saveModal').style.display = 'flex';
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('saveModal').style.display = 'none';
+        }
+        
+        // 保存二维码图片
+        function saveQrImage() {
+            // 创建一个虚拟的canvas来生成二维码
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 300;
+            canvas.height = 300;
+            
+            // 绘制二维码背景
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制模拟二维码图案（实际项目中这里应该是真实的二维码数据）
+            ctx.fillStyle = '#000000';
+            // 绘制外框
+            ctx.fillRect(0, 0, 30, 30);
+            ctx.fillRect(270, 0, 30, 30);
+            ctx.fillRect(0, 270, 30, 30);
+            ctx.fillRect(0, 0, 30, 30);
+            
+            // 绘制内部图案
+            for (let i = 0; i < 10; i++) {
+                for (let j = 0; j < 10; j++) {
+                    if ((i + j) % 2 === 0) {
+                        ctx.fillRect(50 + i * 20, 50 + j * 20, 15, 15);
+                    }
+                }
+            }
+            
+            // 添加文字说明
+            ctx.font = '14px Arial';
+            ctx.fillStyle = '#666666';
+            ctx.textAlign = 'center';
+            ctx.fillText('微信二维码', canvas.width / 2, canvas.height - 20);
+            
+            // 尝试下载图片
+            try {
+                // 创建临时链接
+                const link = document.createElement('a');
+                link.download = 'weixin_qr_code.png';
+                link.href = canvas.toDataURL('image/png');
+                
+                // 触发下载
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showNotification('二维码已保存到相册');
+            } catch (error) {
+                // 如果下载失败，提示用户长按保存
+                if (isWechatBrowser()) {
+                    showNotification('请长按二维码图片并选择"保存图片"');
+                } else {
+                    showNotification('请右键图片并选择"保存图片"');
+                }
+            }
+        }
+        
+        // 显示通知
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2500);
+        }
+        
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 点击微信号区域也复制
+            document.getElementById('wechatIdDisplay').addEventListener('click', copyWechatId);
+            
+            // 点击二维码容器触发保存
+            document.getElementById('qrCodeContainer').addEventListener('click', function(e) {
+                // 如果点击的是保存按钮，则不执行其他操作
+                if (!e.target.classList.contains('save-btn')) {
+                    saveQrImage();
+                }
+            });
+            
+            // 如果不在微信中打开，给出提示
+            if (!isWechatBrowser()) {
+                setTimeout(() => {
+                    showNotification('建议在微信中打开体验更佳');
+                }, 1000);
+            }
+        });
+        
+        // 检测微信环境
+        if (isWechatBrowser()) {
+            document.body.setAttribute('data-wechat', 'true');
+        }
+        
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('saveModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
